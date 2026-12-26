@@ -102,12 +102,6 @@ The dense cloud with all 12 estimated cameras:
 
 ![Dense cloud with cameras](docs/dense_cameras.jpg)
 
-**Known limitations**
-
-- There is no bundle adjustment over all cameras, so each pose is refined only once, when its camera is added.
-- Visibility is not checked for occlusion when colors are collected.
-- Sky, foliage and pavement are sparse or noisy.
-- The scale is arbitrary: one unit is the distance between cameras 01 and 02.
 
 ## Running it
 
@@ -141,32 +135,7 @@ python phase2.py         # about 15 s
 python phase3.py         # about 2 min
 ```
 
-Results and figures are written to `data/scene_1/`. Phases 2 and 3 also open the [Rerun](https://rerun.io) viewer; disable it with `--no-rerun`. In phases 1 and 2, `--no-show` disables the plot windows. Use `--help` to list the thresholds and other parameters.
 
-### View the result only
-
-The finished clouds and camera poses are in the repository, so this works without the course files:
-
-```bash
-pip install numpy rerun-sdk
-python view_ply.py data/scene_1 out_dense.ply
-```
-
-The `.ply` files also open in MeshLab or CloudCompare.
-
-## Files
-
-```
-phase1.py       essential matrix RANSAC, match and epipolar line plots
-phase2.py       camera gluing and sparse cloud
-phase3.py       stereo matching, fusion, coloring, rendering
-rectify.py      stereo rectification
-toolbox_tp.py   triangulation, E decomposition, Sampson error, point filtering
-view_ply.py     Rerun viewer for the saved clouds and cameras
-make_gifs.py    renders the animations in this README
-data/scene_1/   calibration, camera poses, point clouds
-docs/           README images
-```
 
 ## Credits
 
